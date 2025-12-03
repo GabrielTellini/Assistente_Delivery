@@ -1,0 +1,27 @@
+
+{
+  "Comment": "Assistente de Delivery",
+  "StartAt": "ValidarPedido",
+  "States": {
+    "ValidarPedido": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:REGION:ACCOUNT:function:ValidarPedido",
+      "Next": "ProcessarPagamento"
+    },
+    "ProcessarPagamento": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:REGION:ACCOUNT:function:ProcessarPagamento",
+      "Next": "AtualizarStatus"
+    },
+    "AtualizarStatus": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:REGION:ACCOUNT:function:AtualizarStatus",
+      "Next": "EnviarNotificacao"
+    },
+    "EnviarNotificacao": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:REGION:ACCOUNT:function:EnviarNotificacao",
+      "End": true
+    }
+  }
+}
